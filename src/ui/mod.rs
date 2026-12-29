@@ -417,10 +417,12 @@ pub fn run() {
             WindowOptions {
                 window_bounds: Some(WindowBounds::Windowed(bounds)),
                 titlebar: Some(TitlebarOptions {
+                    title: Some("Cryptography Tools".into()),
                     appears_transparent: true,
                     ..Default::default()
                 }),
                 app_id: Some("cryptography-tools-rust".into()),
+                app_owns_titlebar_drag: true,
                 icon: window_icon(),
                 ..Default::default()
             },
