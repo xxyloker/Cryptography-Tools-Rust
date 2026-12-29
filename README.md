@@ -69,6 +69,7 @@ Cryptography-Tools-Rust/
 ├── assets/
 │   ├── icon.svg               # 界面内品牌图标 / 标题栏左上角图标
 │   ├── icon.png               # 256×256 应用图标（Linux / X11 窗口图标与桌面图标源）
+│   ├── icon-1024.png          # 1024×1024 应用图标（macOS .icns 源图）
 │   ├── icon.ico               # 多尺寸 exe 图标（16/32/48/64/128/256）
 │   └── icon.rc                # Windows 资源脚本（图标资源 ID 1）
 ├── .cargo/config.toml         # 本机配置（已忽略，不入库）：Linux 字体/链接库环境
@@ -139,10 +140,18 @@ cargo run
 
 Linux（GNOME / Wayland）桌面图标：应用以 `app_id = "cryptography-tools-rust"` 运行；将 `assets/icon.png` 按尺寸安装到 `~/.local/share/icons/hicolor/<size>x<size>/apps/cryptography-tools-rust.png`，并创建 `~/.local/share/applications/cryptography-tools-rust.desktop`（`Icon=cryptography-tools-rust`、`StartupWMClass=cryptography-tools-rust`）即可在任务栏 / 应用菜单显示图标。
 
+## 发布产物
+
+由 `.github/workflows/release.yml` 构建并上传到 GitHub Release：
+
+- `Cryptography-Tools-Rust-<tag>-windows-x64.zip`
+- `Cryptography-Tools-Rust-<tag>-linux-x64.tar.gz`
+- `Cryptography-Tools-Rust-<tag>-macos-arm64.zip`（包含 `Cryptography-Tools-Rust.app`，ARM64，ad-hoc 签名；首次运行如遇系统隔离可执行 `xattr -dr com.apple.quarantine Cryptography-Tools-Rust.app`）
+
 ## 贡献与 PR 流程
 
 - `main` 分支保持可发布状态，功能开发 / 修复请在独立分支进行，通过 Pull Request 提交
-- 提交 PR 前请确认 `cargo test` 与 `cargo clippy --all-targets` 通过
+- 提交 PR 前请确认 `cargo test` 与 `cargo clippy --all-targets` 通过（CI 覆盖 Linux / Windows / macOS）
 - PR 由维护者审核并合并，请勿直接向 `main` 推送
 
 ## 与 OpenSSL 版的行为对齐说明
