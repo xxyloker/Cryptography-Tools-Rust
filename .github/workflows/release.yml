@@ -76,8 +76,8 @@ jobs:
 
   build-macos:
     name: build-macos
-    # GitHub 托管的 macOS ARM64 runner 容量紧张，改用 Intel runner 交叉编译 aarch64-apple-darwin
-    runs-on: macos-15-intel
+    # macOS 26 ARM64 池容量比 macos-15 好；若遇容量不足排队取消，重跑即可
+    runs-on: macos-26
     steps:
       - name: Checkout
         uses: actions/checkout@v4
