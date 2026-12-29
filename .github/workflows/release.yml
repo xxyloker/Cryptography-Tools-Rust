@@ -76,7 +76,8 @@ jobs:
 
   build-macos:
     name: build-macos
-    runs-on: macos-15
+    # GitHub 托管的 macOS ARM64 runner 容量紧张，改用 Intel runner 交叉编译 aarch64-apple-darwin
+    runs-on: macos-15-intel
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -143,7 +144,7 @@ jobs:
       - name: Verify binary architecture
         run: |
           file "Cryptography-Tools-Rust.app/Contents/MacOS/Cryptography-Tools-Rust"
-          lipo -archs "Cryptography-Tools-Rust.app/Contents/MacOS/Cryptography-Tools-Rust"
+          lipo -archs "Cryptography-Tools-Rust.app/Contents/MacOS/Cryptography-Tools-Rust" | grep -qw arm64
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:

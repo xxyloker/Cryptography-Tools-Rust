@@ -57,7 +57,8 @@ jobs:
 
   quality-macos:
     name: quality-macos
-    runs-on: macos-15
+    # GitHub 托管的 macOS ARM64 runner 容量紧张、长期排队，改用 Intel runner 验证 macOS 平台代码
+    runs-on: macos-15-intel
     steps:
       - name: Checkout
         uses: actions/checkout@v4
